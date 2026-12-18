@@ -1,6 +1,6 @@
 # Minilib.Common.IteratorEx
 
-Defined in minilib-common@0.15.2
+Defined in minilib-common@0.16.0
 
 Extensions for `Std::Iterator`.
 
@@ -19,6 +19,13 @@ Drop the first `n` elements of an iterator.
 * `n` - The number of elements to be dropped.
 * `iter` - The iterator to be taken from.
 
+##### Example
+
+```fix
+let a = range(0, 10).drop(5).to_array;
+assert_eq(|_|"", [5, 6, 7, 8, 9], a)
+```
+
 #### drop_while
 
 Type: `[i : Std::Iterator, Std::Iterator::Item i = a] (a -> Std::Bool) -> i -> i`
@@ -30,15 +37,16 @@ Drop elements from an iterator while a predicate holds.
 * `predicate` - The predicate function to be applied to each element of the iterator.
 * `iter` - The iterator to be taken from.
 
+##### Example
+
+```fix
+let a = range(0, 10).drop_while(|i| i < 5).to_array;
+assert_eq(|_|"", [5, 6, 7, 8, 9], a)
+```
+
 #### repeat
 
 Type: `[?o : Std::Iterator, Std::Iterator::Item ?o = a] a -> ?o`
-
-Create an iterator that generates the same element infinitely.
-
-##### Parameters
-
-* `a` - A value of type `a`.
 
 #### scan
 
@@ -55,6 +63,13 @@ Conceptually, `[a0, a1, a2, ...].to_iter.scan(s, op) = [s1, s2, ...].to_iter` su
 * `op` - The function to be called on the pair of an element and the current state.
 * `iter` - The iterator to be scaned.
 
+##### Example
+
+```fix
+let a = [1, 2, 3, 4, 5].to_iter.scan(0, add).to_array;
+assert_eq(|_|"", [1, 3, 6, 10, 15], a)
+```
+
 #### scan_ex
 
 Type: `[?o : Std::Iterator, i : Std::Iterator, Std::Iterator::Item ?o = s, Std::Iterator::Item i = a] s -> (a -> s -> s) -> i -> ?o`
@@ -70,6 +85,13 @@ Conceptually, `[a0, a1, a2, ...].to_iter.scan_ex(s, op) = [s0, s1, s2, ...].to_i
 * `op` - The function to be called on the pair of an element and the current state.
 * `iter` - The iterator to be scaned.
 
+##### Example
+
+```fix
+let a = [1, 2, 3, 4, 5].to_iter.scan_ex(0, add).to_array;
+assert_eq(|_|"", [0, 1, 3, 6, 10, 15], a)
+```
+
 #### tails
 
 Type: `[?o : Std::Iterator, i : Std::Iterator, Std::Iterator::Item ?o = i] i -> ?o`
@@ -82,6 +104,13 @@ Conceptually, `[a1, a2, ..., an].to_iter.tails = [t1, t2, ..., tn, nil].to_iter`
 ##### Parameters
 
 * `iter` - An iterator.
+
+##### Example
+
+```fix
+let a = range(0, 5).tails.map(to_array).to_array;
+assert_eq(|_|"", [[0, 1, 2, 3, 4], [1, 2, 3, 4], [2, 3, 4], [3, 4], [4], []], a)
+```
 
 #### transpose
 
@@ -96,6 +125,13 @@ Conceptually, `[a1, a2, ..., an].to_iter.transpose = [b1, b2, ..., bm].to_iter` 
 ##### Parameters
 
 * `iter_iter` - An iterator of iterators. It must be a finite iterator.
+
+##### Example
+
+```fix
+let a = [[1, 2, 3], [4, 5, 6]].to_iter.map(to_iter).transpose.map(to_array).to_array;
+assert_eq(|_|"", [[1, 4], [2, 5], [3, 6]], a)
+```
 
 ## Types and aliases
 

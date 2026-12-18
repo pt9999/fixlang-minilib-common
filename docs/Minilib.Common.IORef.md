@@ -1,19 +1,20 @@
 # Minilib.Common.IORef
 
-Defined in minilib-common@0.15.2
+Defined in minilib-common@0.16.0
 
 A mutable reference whose value can be changed using the IO monad.
 
 NOTE: `IORef` is NOT a thread-safe. If you want to require thread-safety, use `Var`.
 
-Example:
-```
-let ioref = *IORef::make("hello").lift;
+## Example
+
+```fix
+let ioref = *IORef::make("hello");
 let str = *ioref.get;
-println(str);;  // "hello"
+assert_eq(|_|"", "hello", str);;
 ioref.put("world");;
 let str = *ioref.get;
-println(str);;  // "world"
+assert_eq(|_|"", "world", str)
 ```
 
 ## Values

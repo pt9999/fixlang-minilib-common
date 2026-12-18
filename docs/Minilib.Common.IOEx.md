@@ -1,6 +1,6 @@
 # Minilib.Common.IOEx
 
-Defined in minilib-common@0.15.2
+Defined in minilib-common@0.16.0
 
 Extensions for `Std::IO`.
 

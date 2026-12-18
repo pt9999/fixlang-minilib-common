@@ -1,6 +1,6 @@
 # Minilib.Text.StringEx
 
-Defined in minilib-common@0.15.2
+Defined in minilib-common@0.16.0
 
 String utility functions.
 
@@ -24,10 +24,11 @@ Creates a string of the specified length, where each byte is equal to the specif
 * `size` - the length of the string
 * `c` - a byte (a character)
 
-Example:
-```
-StringEx::fill(5, 'A')
-==> "AAAAA"
+##### Example
+
+```fix
+let str = StringEx::fill(5, 'A');
+assert_eq(|_|"", "AAAAA", str)
 ```
 
 #### find_byte
@@ -42,12 +43,13 @@ If found, returns the index of that byte.
 * `c` - a byte (a character)
 * `str` - a string
 
-Example:
-```
-"aaa/bbb/ccc".find_byte('/')
-==> some(3)
-"aaa".find_byte('/')
-==> none()
+##### Example
+
+```fix
+let pos = "aaa/bbb/ccc".find_byte('/');
+assert_eq(|_|"", some(3), pos);;
+let pos = "aaa".find_byte('/');
+assert_eq(|_|"", none(), pos)
 ```
 
 #### find_last_byte
@@ -62,12 +64,13 @@ If found, returns the index of that byte.
 * `c` - a byte (a character)
 * `str` - a string
 
-Example:
-```
-"aaa/bbb/ccc".find_last_byte('/')
-==> some(7)
-"aaa".find_last_byte('/')
-==> none()
+##### Example
+
+```fix
+let pos = "aaa/bbb/ccc".find_last_byte('/');
+assert_eq(|_|"", some(7), pos);;
+let pos = "aaa".find_last_byte('/');
+assert_eq(|_|"", none(), pos)
 ```
 
 #### from_array
@@ -82,12 +85,13 @@ a byte array.
 
 * `bytes` - a byte array
 
-Example:
-```
-[ 'a', 'b', 'c' ].StringEx::from_array
-==> "abc"
-[ 0x41_U8, 0x42_U8, 0x43_U8 ].StringEx::from_array
-==> "ABC"
+##### Example
+
+```fix
+let str: String = [ 'a', 'b', 'c' ].from_array;
+assert_eq(|_|"", "abc", str);;
+let str2: String = [ 0x41_U8, 0x42_U8, 0x43_U8 ].from_array;
+assert_eq(|_|"", "ABC", str2)
 ```
 
 #### from_iter
@@ -102,12 +106,13 @@ Converts an iterator of bytes to a string.
 
 * `iter` - an iterator of bytes
 
-Example:
-```
-[ 'a', 'b', 'c' ].to_iter.StringEx::from_iter
-==> "abc"
-[ 0x41_U8, 0x42_U8, 0x43_U8 ].to_iter.StringEx::from_iter
-==> "ABC"
+##### Example
+
+```fix
+let str: String = [ 'a', 'b', 'c' ].to_iter.from_iter;
+assert_eq(|_|"", "abc", str);;
+let str2: String = [ 0x41_U8, 0x42_U8, 0x43_U8 ].to_iter.from_iter;
+assert_eq(|_|"", "ABC", str2)
 ```
 
 #### get_prefix
@@ -121,12 +126,13 @@ Gets the prefix of a string up to a specified length.
 * `size` - the length of the prefix
 * `str` - a string
 
-Example:
-```
-"ABCDE".get_prefix(3)
-==> "ABC"
-"ABCDE".get_prefix(10)
-==> "ABCDE"
+##### Example
+
+```fix
+let str = "ABCDE".get_prefix(3);
+assert_eq(|_|"", "ABC", str);;
+let str = "ABCDE".get_prefix(10);
+assert_eq(|_|"", "ABCDE", str)
 ```
 
 #### get_suffix
@@ -140,12 +146,13 @@ Gets the suffix of a string up to a specified length.
 * `size` - the length of the suffix
 * `str` - a string
 
-Example:
-```
-"ABCDE".get_suffix(3)
-==> "CDE"
-"ABCDE".get_suffix(10)
-==> "ABCDE"
+##### Example
+
+```fix
+let str = "ABCDE".get_suffix(3);
+assert_eq(|_|"", "CDE", str);;
+let str = "ABCDE".get_suffix(10);
+assert_eq(|_|"", "ABCDE", str)
 ```
 
 #### left
@@ -153,6 +160,20 @@ Example:
 Type: `Std::I64 -> Std::String -> Std::String`
 
 `left` is a synonym of `get_prefix`.
+
+##### Parameters
+
+* `size` - the length of the prefix
+* `str` - a string
+
+##### Example
+
+```fix
+let str = "ABCDE".left(3);
+assert_eq(|_|"", "ABC", str);;
+let str = "ABCDE".left(10);
+assert_eq(|_|"", "ABCDE", str)
+```
 
 #### pad_left
 
@@ -166,12 +187,13 @@ Pads on the left with the specified byte until it reaches the specified length.
 * `c` - a byte (a character)
 * `str` - a string
 
-Example:
-```
-"123".pad_left(5, '0')
-==> "00123"
-"1234567".pad_left(5, '0')
-==> "1234567"
+##### Example
+
+```fix
+let str = "123".pad_left(5, '0');
+assert_eq(|_|"", "00123", str);;
+let str = "1234567".pad_left(5, '0');
+assert_eq(|_|"", "1234567", str)
 ```
 
 #### pad_right
@@ -186,12 +208,13 @@ Pads on the right with the specified byte until it reaches the specified length.
 * `c` - a byte (a character)
 * `str` - a string
 
-Example:
-```
-"abc".pad_right(5, ' ')
-==> "abc  "
-"abcdefg".pad_right(5, ' ')
-==> "abcdefg"
+##### Example
+
+```fix
+let str = "abc".pad_right(5, ' ');
+assert_eq(|_|"", "abc  ", str);;
+let str = "abcdefg".pad_right(5, ' ');
+assert_eq(|_|"", "abcdefg", str)
 ```
 
 #### replace_all
@@ -213,14 +236,15 @@ If `from` is not found, returns the input string unchanged.
 If `to` is empty, removes all occurrences of `from` from the input string.
 If `input` is empty, returns an empty string.
 
-Example:
-```
-"foo1:11,foo2:22,Foo3:33".replace_all("foo", "piyo")
-==> "piyo1:11,piyo2:22,Foo3:33"
-"foo1:11,foo2:22,Foo3:33".replace_all("foo", "")
-==> "1:11,2:22,Foo3:33"
-"foo1:11,foo2:22,Foo3:33".replace_all("", "piyo")
-==> "foo1:11,foo2:22,Foo3:33"
+##### Example
+
+```fix
+let str = "foo1:11,foo2:22,Foo3:33".replace_all("foo", "piyo");
+assert_eq(|_|"", "piyo1:11,piyo2:22,Foo3:33", str);;
+let str = "foo1:11,foo2:22,Foo3:33".replace_all("foo", "");
+assert_eq(|_|"", "1:11,2:22,Foo3:33", str);;
+let str = "foo1:11,foo2:22,Foo3:33".replace_all("", "piyo");
+assert_eq(|_|"", "foo1:11,foo2:22,Foo3:33", str)
 ```
 
 #### replace_suffix
@@ -239,12 +263,13 @@ if `str` does not end with `from`, an error occurs.
 Returns `ok(str)` if the replacement is successful.
 Returns `err("suffix does not match: str")` if the replacement fails.
 
-Example:
-```
-"test.txt".replace_suffix(".txt", ".tmp")
- ==> ok("test.tmp")
-"test.jpg".replace_suffix(".txt", ".tmp")
- ==> err("suffix does not match: test.jpg")
+##### Example
+
+```fix
+let res = "test.txt".replace_suffix(".txt", ".tmp");
+assert_eq(|_|"", ok("test.tmp"), res);;
+let res = "test.jpg".replace_suffix(".txt", ".tmp");
+assert_eq(|_|"", err("suffix does not match: test.jpg"), res)
 ```
 
 #### right
@@ -252,6 +277,20 @@ Example:
 Type: `Std::I64 -> Std::String -> Std::String`
 
 `right` is a synonym of `get_suffix`.
+
+##### Parameters
+
+* `size` - the length of the suffix
+* `str` - a string
+
+##### Example
+
+```fix
+let str = "ABCDE".right(3);
+assert_eq(|_|"", "CDE", str);;
+let str = "ABCDE".right(10);
+assert_eq(|_|"", "ABCDE", str)
+```
 
 #### split_by
 
@@ -267,10 +306,11 @@ The result will not contain any empty string.
 
 Returns a dynamic iterator of strings.
 
-Example:
-```
-"  aa bb  12 ".split_by(Character::is_space).to_array
-==>  ["aa", "bb", "12"]
+##### Example
+
+```fix
+let arr = "  aa bb  12 ".split_by(Character::is_space).to_array;
+assert_eq(|_|"", ["aa", "bb", "12"], arr)
 ```
 
 #### split_first
@@ -292,14 +332,15 @@ If `delim` is empty, returns `(str, "")`.
 If `delim` is not found, returns `(str, "")`.
 If `str` is empty, returns `("", "")`.
 
-Example:
-```
-"aaa/bbb/ccc".split_first("/")
-==> ("aaa", "bbb/ccc")
-"aaa/bbb/ccc".split_first("bb")
-==> ("aaa/", "b/ccc")
-"aaa/bbb/ccc".split_first("!")
-==> ("aaa/bbb/ccc", "")
+##### Example
+
+```fix
+let (left, right) = "aaa/bbb/ccc".split_first("/");
+assert_eq(|_|"", ("aaa", "bbb/ccc"), (left, right));;
+let (left, right) = "aaa/bbb/ccc".split_first("bb");
+assert_eq(|_|"", ("aaa/", "b/ccc"), (left, right));;
+let (left, right) = "aaa/bbb/ccc".split_first("!");
+assert_eq(|_|"", ("aaa/bbb/ccc", ""), (left, right))
 ```
 
 #### to_array
@@ -313,12 +354,13 @@ and removes a null character at the end of the byte array.
 
 * `str` - a string
 
-Example:
-```
-"abc".to_array
-==> [ 'a', 'b', 'c' ]
-"ABC".to_array
-==> [ 'A', 'B', 'C' ]
+##### Example
+
+```fix
+let a = "abc".to_array;
+assert_eq(|_|"", [ 'a', 'b', 'c' ], a);;
+let a = "ABC".to_array;
+assert_eq(|_|"", [ 'A', 'B', 'C' ], a)
 ```
 
 #### to_iter
@@ -333,12 +375,13 @@ Converts a string to an iterator of bytes.
 
 * `str` - a string
 
-Example:
-```
-"abc".to_iter.to_array
-==> [ 'a', 'b', 'c' ]
-"ABC".to_iter.to_array
-==> [ 'A', 'B', 'C' ]
+##### Example
+
+```fix
+let a = "abc".to_iter.to_array;
+assert_eq(|_|"", [ 'a', 'b', 'c' ], a);;
+let a = "ABC".to_iter.to_array;
+assert_eq(|_|"", [ 'A', 'B', 'C' ], a)
 ```
 
 #### to_lower
@@ -353,10 +396,11 @@ NOTE: This function is affected by the locale.
 
 * `str` - a string
 
-Example:
-```
-"ABCdef123".to_lower
-==> "abcdef123"
+##### Example
+
+```fix
+let str = "ABCdef123".to_lower;
+assert_eq(|_|"", "abcdef123", str)
 ```
 
 #### to_upper
@@ -371,10 +415,11 @@ NOTE: This function is affected by the locale.
 
 * `str` - a string
 
-Example:
-```
-"ABCdef123".to_upper
-==> "ABCDEF123"
+##### Example
+
+```fix
+let str = "ABCdef123".to_upper;
+assert_eq(|_|"", "ABCDEF123", str)
 ```
 
 ### namespace Minilib.Text.StringEx::Format
@@ -404,12 +449,13 @@ Currently only supports `{}`.
 
 Returns a formatted string.
 
-Example:
-```
-["1", "2", "3"].format("foo={} bar={} baz={}")
-==> "foo=1 bar=2 baz=3"
-["1"].format("foo={} bar={} baz={}")
-==> "foo=1 bar={} baz={}"
+##### Example
+
+```fix
+let str = ["1", "2", "3"].format("foo={} bar={} baz={}");
+assert_eq(|_|"", "foo=1 bar=2 baz=3", str);;
+let str = ["1"].format("foo={} bar={} baz={}");
+assert_eq(|_|"", "foo=1 bar={} baz={}", str)
 ```
 
 ##### method `format`
@@ -423,10 +469,11 @@ Type: `Std::String -> a -> Std::String`
 `(a, b).format(str)` replaces each occurence of `{}` in the format string `str`
 with `a`, `b`.
 
-Example:
-```
-(12, "abc").format("int={} str={}")
-==> "int=12 str=abc"
+#### Example
+
+```fix
+let str = (12, "abc").format("int={} str={}");
+assert_eq(|_|"", "int=12 str=abc", str)
 ```
 
 ### impl `[a : Std::ToString, b : Std::ToString, c : Std::ToString] (a, b, c) : Minilib.Text.StringEx::Format`
@@ -434,10 +481,11 @@ Example:
 `(a, b, c).format(str)` replaces each occurence of `{}` in the format string `str`
 with `a`, `b`, `c`.
 
-Example:
-```
-(12, 345.678, "abc").format("int={} float={} str={}")
-==> "int=12 float=345.678 str=abc"
+#### Example
+
+```fix
+let str = (12, 345.678, "abc").format("int={} float={} str={}");
+assert_eq(|_|"", "int=12 float=345.678 str=abc", str)
 ```
 
 ### impl `[a : Std::ToString, b : Std::ToString, c : Std::ToString, d : Std::ToString] (a, b, c, d) : Minilib.Text.StringEx::Format`
@@ -445,10 +493,11 @@ Example:
 `(a, b, c, d).format(str)` replaces each occurence of `{}` in the format string `str`
 with `a`, `b`, `c`, `d`.
 
-Example:
-```
-(12, 345.678, "abc", some(1)).format("int={} float={} str={} option={}")
-==> "int=12 float=345.678 str=abc option=some(1)"
+#### Example
+
+```fix
+let str = (12, 345.678, "abc", some(1)).format("int={} float={} str={} option={}");
+assert_eq(|_|"", "int=12 float=345.678 str=abc option=some(1)", str)
 ```
 
 ### impl `[a : Std::ToString, b : Std::ToString, c : Std::ToString, d : Std::ToString, e : Std::ToString] (a, b, c, d, e) : Minilib.Text.StringEx::Format`
@@ -456,10 +505,11 @@ Example:
 `(a, b, c, d, e).format(str)` replaces each occurence of `{}` in the format string `str`
 with `a`, `b`, `c`, `d`, `e`.
 
-Example:
-```
-(12, 345.678, "abc", some(1), [1, 2, 3]).format("int={} float={} str={} option={} array={}")
-==> "int=12 float=345.678 str=abc option=some(1) array=[1, 2, 3]"
+#### Example
+
+```fix
+let str = (12, 345.678, "abc", some(1), [1, 2, 3]).format("int={} float={} str={} option={} array={}");
+assert_eq(|_|"", "int=12 float=345.678 str=abc option=some(1) array=[1, 2, 3]", str)
 ```
 
 ### impl `[a : Std::ToString] (a,) : Minilib.Text.StringEx::Format`
@@ -467,12 +517,13 @@ Example:
 `(a, ).format(str)` replaces an occurence of `{}` in the format string `str`
 with `a`.
 
-Example:
-```
-(12.345, ).format("float={}")
-==> "float=12.345"
-([1, 2, 3], ).format("arr={}")
-==> "arr=[1, 2, 3]"
+#### Example
+
+```fix
+let str = (12.345, ).format("float={}");
+assert_eq(|_|"", "float=12.345", str);;
+let str = ([1, 2, 3], ).format("arr={}");
+assert_eq(|_|"", "arr=[1, 2, 3]", str)
 ```
 
 ### impl `[a : Std::ToString] Std::Array a : Minilib.Text.StringEx::Format`
@@ -481,10 +532,11 @@ Example:
 with each element of `array`.
 Currently only supports `{}`.
 
-Example:
-```
-[some(1), some(2), none()].format("foo={} bar={} baz={}")
-==> "foo=some(1) bar=some(2) baz=none()"
-[some(1)].format("foo={} bar={} baz={}")
-==> "foo=some(1) bar={} baz={}"
+#### Example
+
+```fix
+let str = [some(1), some(2), none()].format("foo={} bar={} baz={}");
+assert_eq(|_|"", "foo=some(1) bar=some(2) baz=none()", str);;
+let str = [some(1)].format("foo={} bar={} baz={}");
+assert_eq(|_|"", "foo=some(1) bar={} baz={}", str)
 ```

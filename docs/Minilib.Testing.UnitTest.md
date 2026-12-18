@@ -1,6 +1,6 @@
 # Minilib.Testing.UnitTest
 
-Defined in minilib-common@0.15.2
+Defined in minilib-common@0.16.0
 
 Unit Test Framework
 

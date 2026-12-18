@@ -31,12 +31,12 @@ _unsafe_to_string = StringEx::from_array;
 // # Parameters
 // * `bytes` - a byte array
 //
-// Example:
-// ```
-// [ 'a', 'b', 'c' ].StringEx::from_array
-// ==> "abc"
-// [ 0x41_U8, 0x42_U8, 0x43_U8 ].StringEx::from_array
-// ==> "ABC"
+// # Example
+// ```fix
+// let str: String = [ 'a', 'b', 'c' ].from_array;
+// assert_eq(|_|"", "abc", str);;
+// let str2: String = [ 0x41_U8, 0x42_U8, 0x43_U8 ].from_array;
+// assert_eq(|_|"", "ABC", str2)
 // ```
 from_array: Array U8 -> String;
 from_array = |bytes| (
@@ -50,12 +50,12 @@ from_array = |bytes| (
 // # Parameters
 // * `iter` - an iterator of bytes
 //
-// Example:
-// ```
-// [ 'a', 'b', 'c' ].to_iter.StringEx::from_iter
-// ==> "abc"
-// [ 0x41_U8, 0x42_U8, 0x43_U8 ].to_iter.StringEx::from_iter
-// ==> "ABC"
+// # Example
+// ```fix
+// let str: String = [ 'a', 'b', 'c' ].to_iter.from_iter;
+// assert_eq(|_|"", "abc", str);;
+// let str2: String = [ 0x41_U8, 0x42_U8, 0x43_U8 ].to_iter.from_iter;
+// assert_eq(|_|"", "ABC", str2)
 // ```
 from_iter: [iter: Iterator, Item iter = U8] iter -> String;
 from_iter = |iter| (
@@ -68,12 +68,12 @@ from_iter = |iter| (
 // # Parameters
 // * `str` - a string
 //
-// Example:
-// ```
-// "abc".to_array
-// ==> [ 'a', 'b', 'c' ]
-// "ABC".to_array
-// ==> [ 'A', 'B', 'C' ]
+// # Example
+// ```fix
+// let a = "abc".to_array;
+// assert_eq(|_|"", [ 'a', 'b', 'c' ], a);;
+// let a = "ABC".to_array;
+// assert_eq(|_|"", [ 'A', 'B', 'C' ], a)
 // ```
 to_array: String -> Array U8;
 to_array = |str| str.get_bytes.pop_back;
@@ -85,12 +85,12 @@ to_array = |str| str.get_bytes.pop_back;
 // # Parameters
 // * `str` - a string
 //
-// Example:
-// ```
-// "abc".to_iter.to_array
-// ==> [ 'a', 'b', 'c' ]
-// "ABC".to_iter.to_array
-// ==> [ 'A', 'B', 'C' ]
+// # Example
+// ```fix
+// let a = "abc".to_iter.to_array;
+// assert_eq(|_|"", [ 'a', 'b', 'c' ], a);;
+// let a = "ABC".to_iter.to_array;
+// assert_eq(|_|"", [ 'A', 'B', 'C' ], a)
 // ```
 to_iter: [?o: Iterator, Item ?o = U8] String -> ?o;
 to_iter = |str| str.to_array.to_iter;
@@ -103,10 +103,10 @@ to_iter = |str| str.to_array.to_iter;
 // # Parameters
 // * `str` - a string
 //
-// Example:
-// ```
-// "ABCdef123".to_lower
-// ==> "abcdef123"
+// # Example
+// ```fix
+// let str = "ABCdef123".to_lower;
+// assert_eq(|_|"", "abcdef123", str)
 // ```
 to_lower: String -> String;
 to_lower = |str| (
@@ -120,10 +120,10 @@ to_lower = |str| (
 // # Parameters
 // * `str` - a string
 //
-// Example:
-// ```
-// "ABCdef123".to_upper
-// ==> "ABCDEF123"
+// # Example
+// ```fix
+// let str = "ABCdef123".to_upper;
+// assert_eq(|_|"", "ABCDEF123", str)
 // ```
 to_upper: String -> String;
 to_upper = |str| (
@@ -136,10 +136,10 @@ to_upper = |str| (
 // * `size` - the length of the string
 // * `c` - a byte (a character)
 //
-// Example:
-// ```
-// StringEx::fill(5, 'A')
-// ==> "AAAAA"
+// # Example
+// ```fix
+// let str = StringEx::fill(5, 'A');
+// assert_eq(|_|"", "AAAAA", str)
 // ```
 fill: I64 -> U8 -> String;
 fill = |size, c| (
@@ -154,12 +154,12 @@ fill = |size, c| (
 // * `c` - a byte (a character)
 // * `str` - a string
 //
-// Example:
-// ```
-// "aaa/bbb/ccc".find_byte('/')
-// ==> some(3)
-// "aaa".find_byte('/')
-// ==> none()
+// # Example
+// ```fix
+// let pos = "aaa/bbb/ccc".find_byte('/');
+// assert_eq(|_|"", some(3), pos);;
+// let pos = "aaa".find_byte('/');
+// assert_eq(|_|"", none(), pos)
 // ```
 find_byte: U8 -> String -> Option I64;
 find_byte = |c, str| (
@@ -183,12 +183,12 @@ find_byte = |c, str| (
 // * `size` - the length of the prefix
 // * `str` - a string
 //
-// Example:
-// ```
-// "ABCDE".get_prefix(3)
-// ==> "ABC"
-// "ABCDE".get_prefix(10)
-// ==> "ABCDE"
+// # Example
+// ```fix
+// let str = "ABCDE".get_prefix(3);
+// assert_eq(|_|"", "ABC", str);;
+// let str = "ABCDE".get_prefix(10);
+// assert_eq(|_|"", "ABCDE", str)
 // ```
 get_prefix: I64 -> String -> String;
 get_prefix = |size, str| (
@@ -197,6 +197,18 @@ get_prefix = |size, str| (
 );
 
 // `left` is a synonym of `get_prefix`.
+//
+// # Parameters
+// * `size` - the length of the prefix
+// * `str` - a string
+//
+// # Example
+// ```fix
+// let str = "ABCDE".left(3);
+// assert_eq(|_|"", "ABC", str);;
+// let str = "ABCDE".left(10);
+// assert_eq(|_|"", "ABCDE", str)
+// ```
 left: I64 -> String -> String;
 left = get_prefix;
 
@@ -206,12 +218,12 @@ left = get_prefix;
 // * `size` - the length of the suffix
 // * `str` - a string
 //
-// Example:
-// ```
-// "ABCDE".get_suffix(3)
-// ==> "CDE"
-// "ABCDE".get_suffix(10)
-// ==> "ABCDE"
+// # Example
+// ```fix
+// let str = "ABCDE".get_suffix(3);
+// assert_eq(|_|"", "CDE", str);;
+// let str = "ABCDE".get_suffix(10);
+// assert_eq(|_|"", "ABCDE", str)
 // ```
 get_suffix: I64 -> String -> String;
 get_suffix = |size, str| (
@@ -220,6 +232,18 @@ get_suffix = |size, str| (
 );
 
 // `right` is a synonym of `get_suffix`.
+//
+// # Parameters
+// * `size` - the length of the suffix
+// * `str` - a string
+//
+// # Example
+// ```fix
+// let str = "ABCDE".right(3);
+// assert_eq(|_|"", "CDE", str);;
+// let str = "ABCDE".right(10);
+// assert_eq(|_|"", "ABCDE", str)
+// ```
 right: I64 -> String -> String;
 right = get_suffix;
 
@@ -230,12 +254,12 @@ right = get_suffix;
 // * `c` - a byte (a character)
 // * `str` - a string
 //
-// Example:
-// ```
-// "aaa/bbb/ccc".find_last_byte('/')
-// ==> some(7)
-// "aaa".find_last_byte('/')
-// ==> none()
+// # Example
+// ```fix
+// let pos = "aaa/bbb/ccc".find_last_byte('/');
+// assert_eq(|_|"", some(7), pos);;
+// let pos = "aaa".find_last_byte('/');
+// assert_eq(|_|"", none(), pos)
 // ```
 find_last_byte: U8 -> String -> Option I64;
 find_last_byte = |c, str| (
@@ -260,12 +284,12 @@ find_last_byte = |c, str| (
 // * `c` - a byte (a character)
 // * `str` - a string
 //
-// Example:
-// ```
-// "123".pad_left(5, '0')
-// ==> "00123"
-// "1234567".pad_left(5, '0')
-// ==> "1234567"
+// # Example
+// ```fix
+// let str = "123".pad_left(5, '0');
+// assert_eq(|_|"", "00123", str);;
+// let str = "1234567".pad_left(5, '0');
+// assert_eq(|_|"", "1234567", str)
 // ```
 pad_left: I64 -> U8 -> String -> String;
 pad_left = |size, c, str| (
@@ -281,12 +305,12 @@ pad_left = |size, c, str| (
 // * `c` - a byte (a character)
 // * `str` - a string
 //
-// Example:
-// ```
-// "abc".pad_right(5, ' ')
-// ==> "abc  "
-// "abcdefg".pad_right(5, ' ')
-// ==> "abcdefg"
+// # Example
+// ```fix
+// let str = "abc".pad_right(5, ' ');
+// assert_eq(|_|"", "abc  ", str);;
+// let str = "abcdefg".pad_right(5, ' ');
+// assert_eq(|_|"", "abcdefg", str)
 // ```
 pad_right: I64 -> U8 -> String -> String;
 pad_right = |size, c, str| (
@@ -309,14 +333,14 @@ pad_right = |size, c, str| (
 // If `to` is empty, removes all occurrences of `from` from the input string.
 // If `input` is empty, returns an empty string.
 //
-// Example:
-// ```
-// "foo1:11,foo2:22,Foo3:33".replace_all("foo", "piyo")
-// ==> "piyo1:11,piyo2:22,Foo3:33"
-// "foo1:11,foo2:22,Foo3:33".replace_all("foo", "")
-// ==> "1:11,2:22,Foo3:33"
-// "foo1:11,foo2:22,Foo3:33".replace_all("", "piyo")
-// ==> "foo1:11,foo2:22,Foo3:33"
+// # Example
+// ```fix
+// let str = "foo1:11,foo2:22,Foo3:33".replace_all("foo", "piyo");
+// assert_eq(|_|"", "piyo1:11,piyo2:22,Foo3:33", str);;
+// let str = "foo1:11,foo2:22,Foo3:33".replace_all("foo", "");
+// assert_eq(|_|"", "1:11,2:22,Foo3:33", str);;
+// let str = "foo1:11,foo2:22,Foo3:33".replace_all("", "piyo");
+// assert_eq(|_|"", "foo1:11,foo2:22,Foo3:33", str)
 // ```
 replace_all: String -> String -> String -> String;
 replace_all = |rep_from, rep_to, input| (
@@ -360,12 +384,12 @@ _append_range = |src_arr, src_begin, src_end, dest_arr| (
 // Returns `ok(str)` if the replacement is successful.
 // Returns `err("suffix does not match: str")` if the replacement fails.
 //
-// Example:
-// ```
-// "test.txt".replace_suffix(".txt", ".tmp")
-//  ==> ok("test.tmp")
-// "test.jpg".replace_suffix(".txt", ".tmp")
-//  ==> err("suffix does not match: test.jpg")
+// # Example
+// ```fix
+// let res = "test.txt".replace_suffix(".txt", ".tmp");
+// assert_eq(|_|"", ok("test.tmp"), res);;
+// let res = "test.jpg".replace_suffix(".txt", ".tmp");
+// assert_eq(|_|"", err("suffix does not match: test.jpg"), res)
 // ```
 replace_suffix: String -> String -> String -> Result ErrMsg String;
 replace_suffix = |from, to, str| (
@@ -390,14 +414,14 @@ replace_suffix = |from, to, str| (
 // If `delim` is not found, returns `(str, "")`.
 // If `str` is empty, returns `("", "")`.
 //
-// Example:
-// ```
-// "aaa/bbb/ccc".split_first("/")
-// ==> ("aaa", "bbb/ccc")
-// "aaa/bbb/ccc".split_first("bb")
-// ==> ("aaa/", "b/ccc")
-// "aaa/bbb/ccc".split_first("!")
-// ==> ("aaa/bbb/ccc", "")
+// # Example
+// ```fix
+// let (left, right) = "aaa/bbb/ccc".split_first("/");
+// assert_eq(|_|"", ("aaa", "bbb/ccc"), (left, right));;
+// let (left, right) = "aaa/bbb/ccc".split_first("bb");
+// assert_eq(|_|"", ("aaa/", "b/ccc"), (left, right));;
+// let (left, right) = "aaa/bbb/ccc".split_first("!");
+// assert_eq(|_|"", ("aaa/bbb/ccc", ""), (left, right))
 // ```
 split_first: String -> String -> (String, String);
 split_first = |delim, str| (
@@ -418,10 +442,11 @@ split_first = |delim, str| (
 //
 // Returns a dynamic iterator of strings.
 //
-// Example:
-// ```
-// "  aa bb  12 ".split_by(Character::is_space).to_array
-// ==>  ["aa", "bb", "12"]
+// # Example
+// ```fix
+// # import Character;
+// let arr = "  aa bb  12 ".split_by(Character::is_space).to_array;
+// assert_eq(|_|"", ["aa", "bb", "12"], arr)
 // ```
 split_by: [?o: Iterator, Item ?o = String] (U8 -> Bool) -> String -> ?o;
 split_by = |is_delim, str| (
@@ -456,12 +481,12 @@ split_by = |is_delim, str| (
 //
 // Returns a formatted string.
 //
-// Example:
-// ```
-// ["1", "2", "3"].format("foo={} bar={} baz={}")
-// ==> "foo=1 bar=2 baz=3"
-// ["1"].format("foo={} bar={} baz={}")
-// ==> "foo=1 bar={} baz={}"
+// # Example
+// ```fix
+// let str = ["1", "2", "3"].format("foo={} bar={} baz={}");
+// assert_eq(|_|"", "foo=1 bar=2 baz=3", str);;
+// let str = ["1"].format("foo={} bar={} baz={}");
+// assert_eq(|_|"", "foo=1 bar={} baz={}", str)
 // ```
 trait a: Format {
     format: String -> a -> String;
@@ -471,12 +496,12 @@ trait a: Format {
 // with each element of `array`.
 // Currently only supports `{}`.
 //
-// Example:
-// ```
-// [some(1), some(2), none()].format("foo={} bar={} baz={}")
-// ==> "foo=some(1) bar=some(2) baz=none()"
-// [some(1)].format("foo={} bar={} baz={}")
-// ==> "foo=some(1) bar={} baz={}"
+// # Example
+// ```fix
+// let str = [some(1), some(2), none()].format("foo={} bar={} baz={}");
+// assert_eq(|_|"", "foo=some(1) bar=some(2) baz=none()", str);;
+// let str = [some(1)].format("foo={} bar={} baz={}");
+// assert_eq(|_|"", "foo=some(1) bar={} baz={}", str)
 // ```
 impl [a: ToString] Array a: Format {
     format = |str, args| (
@@ -505,12 +530,12 @@ impl [a: ToString] Array a: Format {
 // `(a, ).format(str)` replaces an occurence of `{}` in the format string `str`
 // with `a`.
 //
-// Example:
-// ```
-// (12.345, ).format("float={}")
-// ==> "float=12.345"
-// ([1, 2, 3], ).format("arr={}")
-// ==> "arr=[1, 2, 3]"
+// # Example
+// ```fix
+// let str = (12.345, ).format("float={}");
+// assert_eq(|_|"", "float=12.345", str);;
+// let str = ([1, 2, 3], ).format("arr={}");
+// assert_eq(|_|"", "arr=[1, 2, 3]", str)
 // ```
 impl [a: ToString] (a, ): Format {
     format = |str, (a,)| [a.to_string].format(str);
@@ -519,10 +544,10 @@ impl [a: ToString] (a, ): Format {
 // `(a, b).format(str)` replaces each occurence of `{}` in the format string `str`
 // with `a`, `b`.
 //
-// Example:
-// ```
-// (12, "abc").format("int={} str={}")
-// ==> "int=12 str=abc"
+// # Example
+// ```fix
+// let str = (12, "abc").format("int={} str={}");
+// assert_eq(|_|"", "int=12 str=abc", str)
 // ```
 impl [a: ToString, b: ToString] (a,b): Format {
     format = |str, (a,b)| [a.to_string, b.to_string].format(str);
@@ -531,10 +556,10 @@ impl [a: ToString, b: ToString] (a,b): Format {
 // `(a, b, c).format(str)` replaces each occurence of `{}` in the format string `str`
 // with `a`, `b`, `c`.
 //
-// Example:
-// ```
-// (12, 345.678, "abc").format("int={} float={} str={}")
-// ==> "int=12 float=345.678 str=abc"
+// # Example
+// ```fix
+// let str = (12, 345.678, "abc").format("int={} float={} str={}");
+// assert_eq(|_|"", "int=12 float=345.678 str=abc", str)
 // ```
 impl [a: ToString, b: ToString, c:ToString] (a,b,c): Format {
     format = |str, (a,b,c)| [a.to_string, b.to_string, c.to_string].format(str);
@@ -543,10 +568,10 @@ impl [a: ToString, b: ToString, c:ToString] (a,b,c): Format {
 // `(a, b, c, d).format(str)` replaces each occurence of `{}` in the format string `str`
 // with `a`, `b`, `c`, `d`.
 //
-// Example:
-// ```
-// (12, 345.678, "abc", some(1)).format("int={} float={} str={} option={}")
-// ==> "int=12 float=345.678 str=abc option=some(1)"
+// # Example
+// ```fix
+// let str = (12, 345.678, "abc", some(1)).format("int={} float={} str={} option={}");
+// assert_eq(|_|"", "int=12 float=345.678 str=abc option=some(1)", str)
 // ```
 impl [a: ToString, b: ToString, c:ToString, d:ToString] (a,b,c,d): Format {
     format = |str, (a,b,c,d)| [a.to_string, b.to_string, c.to_string, d.to_string].format(str);
@@ -555,10 +580,10 @@ impl [a: ToString, b: ToString, c:ToString, d:ToString] (a,b,c,d): Format {
 // `(a, b, c, d, e).format(str)` replaces each occurence of `{}` in the format string `str`
 // with `a`, `b`, `c`, `d`, `e`.
 //
-// Example:
-// ```
-// (12, 345.678, "abc", some(1), [1, 2, 3]).format("int={} float={} str={} option={} array={}")
-// ==> "int=12 float=345.678 str=abc option=some(1) array=[1, 2, 3]"
+// # Example
+// ```fix
+// let str = (12, 345.678, "abc", some(1), [1, 2, 3]).format("int={} float={} str={} option={} array={}");
+// assert_eq(|_|"", "int=12 float=345.678 str=abc option=some(1) array=[1, 2, 3]", str)
 // ```
 impl [a: ToString, b: ToString, c:ToString, d:ToString, e:ToString] (a,b,c,d,e): Format {
     format = |str, (a,b,c,d,e)| [a.to_string, b.to_string, c.to_string, d.to_string, e.to_string].format(str);

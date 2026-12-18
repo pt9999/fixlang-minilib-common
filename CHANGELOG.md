@@ -1,6 +1,7 @@
 ## 0.16.0
 ### Changed
 - fixproj.toml: Bumped `fix_version` to 1.7.0.
+- Added some doctests.
 
 ## 0.15.2
 ### Changed

@@ -1,3 +1,7 @@
+## 0.16.0
+### Changed
+- fixproj.toml: Bumped `fix_version` to 1.7.0.
+
 ## 0.15.2
 ### Changed
 - Minilib.Testing.UnitTest: Changed `println` to `eprintln` to avoid misarrangement of the test output.

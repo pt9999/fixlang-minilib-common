@@ -1,6 +1,6 @@
 # Minilib.Common.TimeEx
 
-Defined in minilib-common@0.16.0
+Defined in minilib-common@0.16.1
 
 Timing module, such as sleep for a while, and measuring execution time.
 
@@ -21,6 +21,34 @@ Get wall-clock time elapsed while executing an I/O action.
 ##### Returns
 
 - The result of the `io_a`, and the measured time.
+
+#### consumed_realtime_while_iofail
+
+Type: `[m : Minilib.Monad.IO::MonadIOFail] Std::IO::IOFail a -> m (a, Std::F64)`
+
+Get wall-clock time elapsed while executing an IOFail action.
+
+##### Parameters
+
+- `iofail_a`: an IOFail monad which returns a value of type `a`.
+
+##### Returns
+
+- The result of the `iofail_a`, and the measured time.
+
+#### consumed_realtime_while_lazy
+
+Type: `Std::Lazy a -> (a, Std::F64)`
+
+Get wall-clock time elapsed while executing a lazy action.
+
+##### Parameters
+
+- `lazy_a`: an IO monad which returns a value of type `a`.
+
+##### Returns
+
+- The result of the `lazy_a`, and the measured time.
 
 #### measure_time
 
@@ -70,6 +98,24 @@ Type: `[a : Std::ToString, m : Minilib.Monad.IO::MonadIO] Std::String -> (() -> 
 
 Same interface as `timeit()` but does not measure time.
 
+#### seconds_to_readable_string
+
+Type: `Std::F64 -> Std::String`
+
+Converts time in seconds to a readable string.
+
+##### Parameters
+
+- `time`: time in seconds
+
+##### Examples
+
+```fix
+assert_eq(|_|"", "1.234567 sec", seconds_to_readable_string(1.234567));;
+assert_eq(|_|"", "1.234567 msec", seconds_to_readable_string(1.234567e-3));;
+assert_eq(|_|"", "1.234567 usec", seconds_to_readable_string(1.234567e-6))
+```
+
 #### sleep
 
 Type: `[m : Minilib.Monad.IO::MonadIOFail] Std::F64 -> m ()`
@@ -116,6 +162,51 @@ NOTE: The measured time per loop has a overhead about 0.1~1.0 usec.
 ##### Returns
 
 - The result of the `io_a`.
+
+#### trace_realtime_while_io
+
+Type: `[m : Minilib.Monad.IO::MonadIO] Std::String -> Std::IO a -> m a`
+
+Print wall-clock time elapsed while executing an IO action.
+
+##### Parameters
+
+- `message`: a message displayed before the time is shown
+- `io_a`: an IOFail monad which returns a value of type `a`
+
+##### Returns
+
+- The result of the `iofail_a`
+
+#### trace_realtime_while_iofail
+
+Type: `[m : Minilib.Monad.IO::MonadIOFail] Std::String -> Std::IO::IOFail a -> m a`
+
+Print wall-clock time elapsed while executing an IOFail action.
+
+##### Parameters
+
+- `message`: a message displayed before the time is shown
+- `iofail_a`: an IOFail monad which returns a value of type `a`
+
+##### Returns
+
+- The result of the `iofail_a`
+
+#### trace_realtime_while_lazy
+
+Type: `Std::String -> Std::Lazy a -> a`
+
+Print wall-clock time elapsed while evaluating a lazy value.
+
+##### Parameters
+
+- `message`: a message displayed before the time is shown
+- `lazy_a`: a lazy value of type `a`
+
+##### Returns
+
+- The result of the `lazy_a`
 
 #### usleep
 

@@ -1,13 +1,14 @@
 module TimeExTest;
 
 import Minilib.Common.TimeEx::{
-    consumed_realtime_while_io, measure_time, measure_time_io, notimeit, sleep, timeit, timeit_io,
-    usleep
+    consumed_realtime_while_io, consumed_realtime_while_iofail, consumed_realtime_while_lazy, 
+    measure_time, measure_time_io, notimeit, sleep, timeit, timeit_io, trace_realtime_while_io, 
+    trace_realtime_while_iofail, trace_realtime_while_lazy, usleep
 };
 import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_test, run_test_driver, TestCase};
 import Std::{
-    F64, IO, Add::add, IO::IOFail::{lift, to_result}, Iterator::{fold, range}, Monad::pure,
-    Result::is_ok, ToF64::f64, ToString::to_string
+    I64, IO, Add::add, IO::{eprintln, unsafe_perform, IOFail::{lift, to_result, try}}, 
+    Iterator::{fold, range}, Monad::pure, Result::is_ok, ToF64::f64, ToString::to_string
 };
 import Time::get_now;
 
@@ -87,6 +88,17 @@ test_measure_time_io = (
     assert_equal("eq", n * (n + 1) / 2, ans)
 );
 
+test_consumed_realtime_while_lazy: TestCase;
+test_consumed_realtime_while_lazy = (
+    make_test("test_consumed_realtime_while_lazy") $ |_|
+    let usec = 100_U32;
+    let (res, time) = consumed_realtime_while_lazy(|_|
+        usleep(usec).try(eprintln).unsafe_perform
+    );
+    assert_equal("res", (), res);;
+    assert_true("time", time >= usec.f64 * 1.0e-6)
+);
+
 test_consumed_realtime_while_io: TestCase;
 test_consumed_realtime_while_io = (
     make_test("test_consumed_realtime_while_io") $ |_|
@@ -96,6 +108,51 @@ test_consumed_realtime_while_io = (
     );
     assert_true("res", res.is_ok);;
     assert_true("time", time >= usec.f64 * 1.0e-6)
+);
+
+test_consumed_realtime_while_iofail: TestCase;
+test_consumed_realtime_while_iofail = (
+    make_test("test_consumed_realtime_while_iofail") $ |_|
+    let usec = 100_U32;
+    let (res, time) = *consumed_realtime_while_iofail(
+        usleep(usec)
+    );
+    assert_equal("res", (), res);;
+    assert_true("time", time >= usec.f64 * 1.0e-6)
+);
+
+test_trace_realtime_while_lazy: TestCase;
+test_trace_realtime_while_lazy = (
+    make_test("test_trace_realtime_while_lazy") $ |_|
+    let res: I64 = trace_realtime_while_lazy(
+        "test_trace_realtime_while_lazy: ",
+        |_|
+        eval sleep(0.1).try(eprintln).unsafe_perform;
+        42
+    );
+    assert_equal("res", 42, res)
+);
+
+test_trace_realtime_while_io: TestCase;
+test_trace_realtime_while_io = (
+    make_test("test_trace_realtime_while_io") $ |_|
+    let res: I64 = *trace_realtime_while_io(
+        "test_trace_realtime_while_io: ", do {
+        sleep(0.1).try(eprintln);;
+        pure $ 42
+    });
+    assert_equal("res", 42, res)
+);
+
+test_trace_realtime_while_iofail: TestCase;
+test_trace_realtime_while_iofail = (
+    make_test("trace_realtime_while_iofail") $ |_|
+    let res: I64 = *trace_realtime_while_iofail(
+        "test_trace_realtime_while_iofail: ", do {
+        sleep(0.1);;
+        pure $ 42
+    });
+    assert_equal("res", 42, res)
 );
 
 main: IO ();
@@ -108,7 +165,12 @@ main = (
         test_notimeit,
         test_measure_time,
         test_measure_time_io,
+        test_consumed_realtime_while_lazy,
         test_consumed_realtime_while_io,
+        test_consumed_realtime_while_iofail,
+        test_trace_realtime_while_lazy,
+        test_trace_realtime_while_io,
+        test_trace_realtime_while_iofail,
     ]
     .run_test_driver
 );

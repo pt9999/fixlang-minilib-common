@@ -1,3 +1,9 @@
+## 0.16.1
+### Added
+- Minilib.Common.TimeEx: Added `seconds_to_readable_string`, `consumed_realtime_while_lazy`,
+  `consumed_realtime_while_iofail`, `trace_realtime_while_lazy`, `trace_realtime_while_io`,
+  `trace_realtime_while_iofail`.
+
 ## 0.16.0
 ### Changed
 - fixproj.toml: Bumped `fix_version` to 1.7.0.

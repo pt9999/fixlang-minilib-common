@@ -3,9 +3,10 @@ module Minilib.Common.TimeEx;
 
 import Minilib.Monad.IO::{MonadIO, MonadIOFail, MonadIOFailIF::lift_iofail, MonadIOIF::lift_io};
 import Std::{
-    loop_m, F64, I64, IO, String, ToString, U32, F64::to_string_precision,
-    IO::{eprintln, IOFail::{lift, throw}}, LessThan::{max, min}, LoopState::{break_m, continue_m},
-    Monad::pure, ToF64::f64, ToString::to_string, ToU32::u32, U32::maximum
+    loop_m, F64, I64, IO, Lazy, String, ToString, U32, Debug::debug_eprintln, F64::to_string_precision, 
+    IO::{eprintln, unsafe_perform, IOFail, IOFail::{from_io_result, from_result, lift, throw, to_result}}, 
+    LessThan::{max, min}, LoopState::{break_m, continue_m}, Monad::pure, ToF64::f64, ToString::to_string, 
+    ToU32::u32, U32::maximum
 };
 import Time::get_now;
 
@@ -84,9 +85,28 @@ timeit_io = |label, io_a| lift_io $ do {
     else if time >= 1.0e-3 { (time * 1.0e3, "msec") }
     else                   { (time * 1.0e6, "usec") };
     eprintln(label + "=" + result.to_string +
-                      " time/loop=" + time.to_string_precision(3_U8) + " " + unit);;
+                      " time/loop=" + seconds_to_readable_string(time));;
     pure $ result
 };
+
+// Converts time in seconds to a readable string.
+//
+// # Parameters
+// - `time`: time in seconds
+//
+// # Examples
+// ```fix
+// assert_eq(|_|"", "1.234567 sec", seconds_to_readable_string(1.234567));;
+// assert_eq(|_|"", "1.234567 msec", seconds_to_readable_string(1.234567e-3));;
+// assert_eq(|_|"", "1.234567 usec", seconds_to_readable_string(1.234567e-6))
+// ```
+seconds_to_readable_string: F64 -> String;
+seconds_to_readable_string = |time| (
+    let (time, unit) = if time >= 1.0 { (time, "sec") }
+    else if time >= 1.0e-3 { (time * 1.0e3, "msec") }
+    else                   { (time * 1.0e6, "usec") };
+    time.to_string_precision(6_U8) + " " + unit
+);
 
 // Same interface as `timeit()` but does not measure time.
 notimeit: [m: MonadIO, a: ToString] String -> (() -> a) -> m a;
@@ -157,6 +177,21 @@ measure_time_io = |time_limit, io_a| lift_io $ do {
     pure $ (result, time)
 };
 
+// Get wall-clock time elapsed while executing a lazy action.
+//
+// # Parameters
+// - `lazy_a`: an IO monad which returns a value of type `a`.
+//
+// # Returns
+// - The result of the `lazy_a`, and the measured time.
+consumed_realtime_while_lazy : Lazy a -> (a, F64);
+consumed_realtime_while_lazy = |lazy_a| (
+    consumed_realtime_while_io(do {
+        pure();;
+        pure $ lazy_a()
+    }).unsafe_perform
+);
+
 // Get wall-clock time elapsed while executing an I/O action.
 //
 // # Parameters
@@ -173,3 +208,61 @@ consumed_realtime_while_io = |io_a| lift_io $ do {
     let time = end.f64 - start.f64;
     pure $ (result, time)
 };
+
+// Get wall-clock time elapsed while executing an IOFail action.
+// # Parameters
+// - `iofail_a`: an IOFail monad which returns a value of type `a`.
+//
+// # Returns
+// - The result of the `iofail_a`, and the measured time.
+consumed_realtime_while_iofail : [m: MonadIOFail] IOFail a -> m (a, F64);
+consumed_realtime_while_iofail = |iofail_a| lift_iofail $ do {
+    let (res, time) = *iofail_a.to_result.consumed_realtime_while_io.lift;
+    pure $ (*res.from_result, time)
+};
+
+// Print wall-clock time elapsed while evaluating a lazy value.
+//
+// # Parameters
+// - `message`: a message displayed before the time is shown
+// - `lazy_a`: a lazy value of type `a`
+//
+// # Returns
+// - The result of the `lazy_a`
+trace_realtime_while_lazy: String -> Lazy a -> a;
+trace_realtime_while_lazy = |message, lazy_a| (
+    let (a, time) = lazy_a.consumed_realtime_while_lazy;
+    eval debug_eprintln(message + " time=" + seconds_to_readable_string(time));
+    a
+);
+
+
+// Print wall-clock time elapsed while executing an IO action.
+//
+// # Parameters
+// - `message`: a message displayed before the time is shown
+// - `io_a`: an IOFail monad which returns a value of type `a`
+//
+// # Returns
+// - The result of the `iofail_a`
+trace_realtime_while_io: [m: MonadIO] String -> IO a -> m a;
+trace_realtime_while_io = |message, io_a| (
+    let (a, time) = *io_a.consumed_realtime_while_io;
+    eval debug_eprintln(message + " time=" + seconds_to_readable_string(time));
+    pure $ a
+);
+
+
+// Print wall-clock time elapsed while executing an IOFail action.
+//
+// # Parameters
+// - `message`: a message displayed before the time is shown
+// - `iofail_a`: an IOFail monad which returns a value of type `a`
+//
+// # Returns
+// - The result of the `iofail_a`
+trace_realtime_while_iofail: [m: MonadIOFail] String -> IOFail a -> m a;
+trace_realtime_while_iofail = |message, iofail_a| (
+    trace_realtime_while_io(message, iofail_a.to_result).from_io_result.lift_iofail
+);
+

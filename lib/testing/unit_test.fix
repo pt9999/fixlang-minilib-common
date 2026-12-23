@@ -6,9 +6,9 @@ import Minilib.Monad.Error::{MonadError, MonadErrorIF::error};
 import Minilib.Monad.IO::{emprintln, MonadIO, MonadIOIF::lift_io};
 import Minilib.Trait.Traversable::foreach_m;
 import Std::{
-    undefined, Array, Bool, Eq, I64, IO, Lazy, String, ToString, Array::{find_by, to_iter},
-    F64::to_string_precision, Functor::map,
-    IO::{eprintln, get_args, stderr, stdout, IOFail, IOFail::{lift, try}}, Iterator::fold_m,
+    undefined, Array, Bool, Eq, I64, IO, Lazy, String, ToString, Array::{find_by, to_iter}, 
+    F64::to_string_precision, Functor::map, 
+    IO::{eprintln, get_args, stderr, stdout, IOFail, IOFail::{lift, try}}, Iterator::fold_m, 
     Monad::{bind, pure, when}, Option::is_some, ToF64::f64, ToString::to_string
 };
 import Time::get_now;

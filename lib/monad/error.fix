@@ -20,7 +20,7 @@
 module Minilib.Monad.Error;
 
 import Std::{
-    ErrMsg, Monad, Result, IO::{IOFail, IOFail::{from_result, lift, throw, to_result}},
+    ErrMsg, Monad, Result, IO::{IOFail, IOFail::{from_result, lift, throw, to_result}}, 
     Monad::{bind, pure}, Result::{as_err, as_ok, err, is_err, ok}
 };
 

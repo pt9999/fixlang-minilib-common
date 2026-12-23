@@ -15,11 +15,11 @@ module Minilib.Common.IORef;
 
 import Minilib.Monad.IO::{MonadIO, MonadIOIF::lift_io};
 import Std::{
-    undefined, Box, IO, Lazy, Ptr, Box::{make, @value},
+    undefined, Box, IO, Lazy, Ptr, Box::{@value, make}, 
     FFI::{
-        boxed_from_retained_ptr, boxed_to_retained_ptr, get_funptr_release, get_funptr_retain, Destructor,
+        boxed_from_retained_ptr, boxed_to_retained_ptr, get_funptr_release, get_funptr_retain, Destructor, 
         Destructor::{borrow_io, make}
-    },
+    }, 
     Monad::pure
 };
 

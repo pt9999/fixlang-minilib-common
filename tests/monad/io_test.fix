@@ -4,7 +4,6 @@ import Minilib.Monad.IO::{emprintln, mprintln, MonadIOFailIF::lift_iofail, Monad
 import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import Std::{I64, IO, String, IO::{IOFail, IOFail::lift}, Monad::pure, ToString::to_string};
 
-
 test_io: TestCase;
 test_io = (
     make_test("test_io") $ |_|

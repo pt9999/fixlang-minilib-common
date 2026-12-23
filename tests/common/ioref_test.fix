@@ -5,8 +5,8 @@ import Minilib.Common.TimeEx::timeit_io;
 import Minilib.Monad.IO::{MonadIO, MonadIOIF::lift_io};
 import Minilib.Testing.UnitTest::{assert_equal, make_test, run_test_driver, TestCase};
 import Std::{
-    ErrMsg, I64, IO, Ptr, Result, Array, Add::add, Array::{push_back, set}, Debug::assert_unique_array,
-    FFI::{Destructor, Destructor::{borrow_io, make}}, IO::{IOFail, IOFail::lift},
+    Array, ErrMsg, I64, IO, Ptr, Result, Add::add, Array::{push_back, set}, Debug::assert_unique_array, 
+    FFI::{Destructor, Destructor::{borrow_io, make}}, IO::{IOFail, IOFail::lift}, 
     Iterator::{fold_m, range}, Monad::pure, Result::{err, mod_err, ok}, ToString::to_string
 };
 

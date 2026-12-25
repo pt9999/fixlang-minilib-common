@@ -2,10 +2,10 @@ module TimeExTest;
 
 import Minilib.Common.TimeEx::{
     consumed_realtime_while_io, consumed_realtime_while_iofail, consumed_realtime_while_lazy, 
-    measure_time, measure_time_io, notimeit, sleep, timeit, timeit_io, trace_realtime_while_io, 
-    trace_realtime_while_iofail, trace_realtime_while_lazy, usleep
+    measure_time, measure_time_io, notimeit, seconds_to_readable_string, sleep, timeit, timeit_io, 
+    trace_realtime_while_io, trace_realtime_while_iofail, trace_realtime_while_lazy, usleep
 };
-import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_test, run_test_driver, TestCase};
+import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_table_test, make_test, run_test_driver, TestCase};
 import Std::{
     I64, IO, Add::add, IO::{eprintln, unsafe_perform, IOFail::{lift, to_result, try}}, 
     Iterator::{fold, range}, Monad::pure, Result::is_ok, ToF64::f64, ToString::to_string
@@ -53,6 +53,21 @@ test_timeit_io = (
         pure $ Iterator::range(1, n + 1).fold(0, add)
     });
     assert_equal("eq", n * (n + 1) / 2, ans)
+);
+
+test_seconds_to_readable_string: TestCase;
+test_seconds_to_readable_string = (
+    make_table_test("test_seconds_to_readable_string",
+        [
+            (1.234567, "1.234567 sec"),
+            (1.234567e-3, "1.234567 msec"),
+            (1.234567e-6, "1.234567 usec"),
+            (1.01, "1.010000 sec"),
+        ],
+        |(time, expected)|
+        let actual = seconds_to_readable_string(time);
+        assert_equal("eq", expected, actual)
+    )
 );
 
 test_notimeit: TestCase;
@@ -162,6 +177,7 @@ main = (
         test_sleep,
         test_timeit,
         test_timeit_io,
+        test_seconds_to_readable_string,
         test_notimeit,
         test_measure_time,
         test_measure_time_io,

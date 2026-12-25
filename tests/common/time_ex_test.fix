@@ -170,6 +170,7 @@ test_trace_realtime_while_iofail = (
     assert_equal("res", 42, res)
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -190,5 +191,3 @@ main = (
     ]
     .run_test_driver
 );
-
-

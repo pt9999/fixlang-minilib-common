@@ -228,6 +228,7 @@ test_ioref_perf = (
     assert_equal("eq", ans, n * (n-1) / 2)
 );
 
+TEST[main];
 main : IO ();
 main = (
     [

@@ -26,7 +26,6 @@ preliminary_commands = [["make", "-s", "lib.o", "CFLAGS=-Wall"]]
 [build.test]
 opt_level = "basic"
 files = [
-    "tests/test.fix",
     "tests/common/common_test.fix",
     "tests/common/assert_test.fix",
     "tests/common/io_ex_test.fix",

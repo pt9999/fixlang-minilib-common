@@ -1,6 +1,8 @@
 ## 0.16.2
 ### Added
 - fixproj.toml: Added cleanup_commands.
+### Changed
+- Incorporated `TEST[...]` syntax for some tests.
 
 ## 0.16.1
 ### Added

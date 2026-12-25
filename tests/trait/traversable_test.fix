@@ -253,6 +253,7 @@ test_const_map_m = (
     assert_equal("eq", some("a"), opt.map(@data))
 );
 
+TEST[main];
 main: IO ();
 main = (
     [

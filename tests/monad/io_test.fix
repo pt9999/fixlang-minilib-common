@@ -40,6 +40,7 @@ test_mprintln_emprintln = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -49,4 +50,3 @@ main = (
     ]
     .run_test_driver
 );
-

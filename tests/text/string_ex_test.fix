@@ -341,6 +341,7 @@ test_format = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -367,4 +368,3 @@ main = (
     ]
     .run_test_driver
 );
-

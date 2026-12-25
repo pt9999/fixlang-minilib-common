@@ -18,6 +18,7 @@ test_assert_eq_lazy = (
     pure()
 );
 
+TEST[main];
 main: IO ();
 main = (
     [

@@ -107,6 +107,7 @@ test_mod_unless = (
     assert_equal("eq", [1, 2, 42], a)
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -125,4 +126,3 @@ main = (
     ]
     .run_test_driver
 );
-

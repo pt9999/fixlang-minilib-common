@@ -101,6 +101,7 @@ test_transpose = (
     )
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -114,4 +115,3 @@ main = (
     ]
     .run_test_driver
 );
-

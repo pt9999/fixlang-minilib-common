@@ -125,6 +125,7 @@ test_iofail_catch_finally = (
     )
 );
 
+TEST[main];
 main: IO ();
 main = (
     [
@@ -137,4 +138,3 @@ main = (
     ]
     .run_test_driver
 );
-

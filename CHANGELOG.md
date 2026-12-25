@@ -1,3 +1,7 @@
+## 0.16.2
+### Added
+- fixproj.toml: Added cleanup_commands.
+
 ## 0.16.1
 ### Added
 - Minilib.Common.TimeEx: Added `seconds_to_readable_string`, `consumed_realtime_while_lazy`,

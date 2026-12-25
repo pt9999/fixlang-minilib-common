@@ -1,6 +1,6 @@
 # Minilib.Common.Common
 
-Defined in minilib-common@0.16.1
+Defined in minilib-common@0.16.2
 
 Common functions such as `id` and `flip`.
 
@@ -20,6 +20,13 @@ You can write it as `apply(a) $ f`, `a.apply $ f` or `f.apply(a)`.
 - `a`: a value
 - `f`: a function to be applied
 
+##### Example
+
+```fix
+assert_eq(|_|"", 42 * 42, 42.apply $ |x| x * x);;
+assert_eq(|_|"", "42", let apply_42 = apply(42) in to_string.apply_42)
+```
+
 #### compose2
 
 Type: `(a -> b -> c) -> (c -> d) -> a -> b -> d`
@@ -30,6 +37,13 @@ Type: `(a -> b -> c) -> (c -> d) -> a -> b -> d`
 
 - `f`: a two-argument function
 - `g`: a one-argument function
+
+##### Example
+
+```fix
+assert_eq(|_|"", [3, 2, 1], let push_reverse = compose2(push_back, reverse) in [1, 2].push_reverse(3));;
+assert_eq(|_|"", "hello world.", let add_period = compose2(add, flip(add, ".")) in add_period("hello ", "world"))
+```
 
 #### const
 
@@ -43,6 +57,13 @@ Note that `const(id)(a,b)` returns `b`, since `const(id)(a,b) = const(id,a)(b) =
 
 - `a`: a value to be kept
 
+##### Example
+
+```fix
+assert_eq(|_|"", 42, const(42) $ "answer");;
+assert_eq(|_|"", "hello", "world".const("hello"))
+```
+
 #### curry
 
 Type: `((a, b) -> c) -> a -> b -> c`
@@ -52,6 +73,14 @@ Type: `((a, b) -> c) -> a -> b -> c`
 ##### Parameters
 
 - `f`: an uncurried function
+
+##### Example
+
+```fix
+let f: (I64, I64) -> I64 = |(x, y)| x*x + y*y;
+let g = curry(f);
+assert_eq(|_|"", 25, g(3, 4))
+```
 
 #### flip
 
@@ -63,11 +92,29 @@ Type: `(a -> b -> c) -> b -> a -> c`
 
 - `f`: a two-argument function
 
+##### Example
+
+```fix
+assert_eq(|_|"", [1, 2, 3], let push_to = flip(push_back) in 3.push_to([1, 2]));;
+assert_eq(|_|"", 21, let div_2 = flip(div, 2) in 42.div_2)
+```
+
 #### id
 
 Type: `a -> a`
 
 `id` is an identity function.
+
+##### Parameters
+
+- `a`: a value
+
+##### Example
+
+```fix
+assert_eq(|_|"", 42, id(42));;
+assert_eq(|_|"", "hello", "hello".id)
+```
 
 #### ifelse
 
@@ -81,6 +128,14 @@ Type: `Std::Bool -> a -> a -> a`
 - `v1`: a value which will be returned when `b` is true
 - `v2`: a value which will be returned when `b` is false
 
+##### Example
+
+```fix
+let check = |x, y| ifelse(x == y, ok(), err("not equal"));
+assert_eq(|_|"", ok(), check("hello", "hello"));;
+assert_eq(|_|"", err("not equal"), check("hello", "world"))
+```
+
 #### mod_if
 
 Type: `Std::Bool -> (a -> a) -> a -> a`
@@ -92,6 +147,17 @@ Type: `Std::Bool -> (a -> a) -> a -> a`
 - `b`: a condition
 - `f`: a modifier function
 - `a`: a value to be modified
+
+##### Example
+
+```fix
+let arr = [1, 2];
+let x = 3;
+let arr = arr.mod_if(x > 0, push_back(x));
+let x = -3;
+let arr = arr.mod_if(x > 0, push_back(x));
+assert_eq(|_|"", [1, 2, 3], arr)
+```
 
 #### mod_unless
 
@@ -105,6 +171,17 @@ Type: `Std::Bool -> (a -> a) -> a -> a`
 - `f`: a modifier function
 - `a`: a value to be modified
 
+##### Example
+
+```fix
+let arr = [1, 2];
+let x = 3;
+let arr = arr.mod_unless(x > 0, push_back(x));
+let x = -3;
+let arr = arr.mod_unless(x > 0, push_back(x));
+assert_eq(|_|"", [1, 2, -3], arr)
+```
+
 #### pair
 
 Type: `a -> b -> (a, b)`
@@ -115,6 +192,13 @@ Type: `a -> b -> (a, b)`
 
 - `a`: a left value
 - `b`: a right value
+
+##### Example
+
+```fix
+assert_eq(|_|"", (42, "hello"), pair(42) $ "hello");;
+assert_eq(|_|"", (100, "world"), flip(pair, "world") $ 100)
+```
 
 #### swap
 
@@ -127,6 +211,13 @@ ie. `(a,b).swap` returns `(b, a)`.
 
 - `pair`: a pair
 
+##### Example
+
+```fix
+assert_eq(|_|"", ("answer", 42), swap $ (42, "answer"));;
+assert_eq(|_|"", ("world", "hello"), ("hello", "world").swap)
+```
+
 #### uncurry
 
 Type: `(a -> b -> c) -> (a, b) -> c`
@@ -136,6 +227,13 @@ Type: `(a -> b -> c) -> (a, b) -> c`
 ##### Parameters
 
 - `f`: a curried function
+
+##### Example
+
+```fix
+let arr = [("hello ", "world"), ("foo ", "bar")];
+assert_eq(|_|"", ["hello world", "foo bar"], arr.map(uncurry(add)))
+```
 
 ## Types and aliases
 

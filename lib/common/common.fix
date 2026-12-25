@@ -4,6 +4,15 @@ module Minilib.Common.Common;
 import Std::Bool;
 
 // `id` is an identity function.
+//
+// # Parameters
+// - `a`: a value
+//
+// # Example
+// ```fix
+// assert_eq(|_|"", 42, id(42));;
+// assert_eq(|_|"", "hello", "hello".id)
+// ```
 id: a -> a;
 id = |a| a;
 
@@ -13,6 +22,12 @@ id = |a| a;
 //
 // # Parameters
 // - `a`: a value to be kept
+//
+// # Example
+// ```fix
+// assert_eq(|_|"", 42, const(42) $ "answer");;
+// assert_eq(|_|"", "hello", "world".const("hello"))
+// ```
 const: a -> b -> a;
 const = |a, b| a;
 
@@ -21,6 +36,12 @@ const = |a, b| a;
 //
 // # Parameters
 // - `pair`: a pair
+//
+// # Example
+// ```fix
+// assert_eq(|_|"", ("answer", 42), swap $ (42, "answer"));;
+// assert_eq(|_|"", ("world", "hello"), ("hello", "world").swap)
+// ```
 swap: (a, b) -> (b, a);
 swap = |(a, b)| (b, a);
 
@@ -28,6 +49,12 @@ swap = |(a, b)| (b, a);
 //
 // # Parameters
 // - `f`: a two-argument function
+//
+// # Example
+// ```fix
+// assert_eq(|_|"", [1, 2, 3], let push_to = flip(push_back) in 3.push_to([1, 2]));;
+// assert_eq(|_|"", 21, let div_2 = flip(div, 2) in 42.div_2)
+// ```
 flip: (a -> b -> c) -> (b -> a -> c);
 flip = |f, b, a| f(a, b);
 
@@ -36,6 +63,12 @@ flip = |f, b, a| f(a, b);
 // # Parameters
 // - `f`: a two-argument function
 // - `g`: a one-argument function
+//
+// # Example
+// ```fix
+// assert_eq(|_|"", [3, 2, 1], let push_reverse = compose2(push_back, reverse) in [1, 2].push_reverse(3));;
+// assert_eq(|_|"", "hello world.", let add_period = compose2(add, flip(add, ".")) in add_period("hello ", "world"))
+// ```
 compose2: (a -> b -> c) -> (c -> d) -> (a -> b -> d);
 compose2 = |f, g, a, b| g(f(a, b));
 
@@ -45,6 +78,12 @@ compose2 = |f, g, a, b| g(f(a, b));
 // # Parameters
 // - `a`: a value
 // - `f`: a function to be applied
+//
+// # Example
+// ```fix
+// assert_eq(|_|"", 42 * 42, 42.apply $ |x| x * x);;
+// assert_eq(|_|"", "42", let apply_42 = apply(42) in to_string.apply_42)
+// ```
 apply: a -> (a -> b) -> b;
 apply = |a, f| f(a);
 
@@ -53,6 +92,12 @@ apply = |a, f| f(a);
 // # Parameters
 // - `a`: a left value
 // - `b`: a right value
+//
+// # Example
+// ```fix
+// assert_eq(|_|"", (42, "hello"), pair(42) $ "hello");;
+// assert_eq(|_|"", (100, "world"), flip(pair, "world") $ 100)
+// ```
 pair: a -> b -> (a, b);
 pair = |a, b| (a, b);
 
@@ -60,6 +105,13 @@ pair = |a, b| (a, b);
 //
 // # Parameters
 // - `f`: an uncurried function
+//
+// # Example
+// ```fix
+// let f: (I64, I64) -> I64 = |(x, y)| x*x + y*y;
+// let g = curry(f);
+// assert_eq(|_|"", 25, g(3, 4))
+// ```
 curry: ((a, b) -> c) -> (a -> b -> c);
 curry = |f, a, b| f((a, b));
 
@@ -67,6 +119,12 @@ curry = |f, a, b| f((a, b));
 //
 // # Parameters
 // - `f`: a curried function
+//
+// # Example
+// ```fix
+// let arr = [("hello ", "world"), ("foo ", "bar")];
+// assert_eq(|_|"", ["hello world", "foo bar"], arr.map(uncurry(add)))
+// ```
 uncurry: (a -> b -> c) -> ((a, b) -> c);
 uncurry = |f, (a, b)| f(a, b);
 
@@ -76,6 +134,13 @@ uncurry = |f, (a, b)| f(a, b);
 // - `b`: a condition
 // - `v1`: a value which will be returned when `b` is true
 // - `v2`: a value which will be returned when `b` is false
+//
+// # Example
+// ```fix
+// let check = |x, y| ifelse(x == y, ok(), err("not equal"));
+// assert_eq(|_|"", ok(), check("hello", "hello"));;
+// assert_eq(|_|"", err("not equal"), check("hello", "world"))
+// ```
 ifelse: Bool -> a -> a -> a;
 ifelse = |b, v1, v2| if b { v1 } else { v2 };
 
@@ -85,6 +150,16 @@ ifelse = |b, v1, v2| if b { v1 } else { v2 };
 // - `b`: a condition
 // - `f`: a modifier function
 // - `a`: a value to be modified
+//
+// # Example
+// ```fix
+// let arr = [1, 2];
+// let x = 3;
+// let arr = arr.mod_if(x > 0, push_back(x));
+// let x = -3;
+// let arr = arr.mod_if(x > 0, push_back(x));
+// assert_eq(|_|"", [1, 2, 3], arr)
+// ```
 mod_if: Bool -> (a -> a) -> a -> a;
 mod_if = |b, f, a| (
     if b { f(a) } else { a }
@@ -96,6 +171,16 @@ mod_if = |b, f, a| (
 // - `b`: a condition
 // - `f`: a modifier function
 // - `a`: a value to be modified
+//
+// # Example
+// ```fix
+// let arr = [1, 2];
+// let x = 3;
+// let arr = arr.mod_unless(x > 0, push_back(x));
+// let x = -3;
+// let arr = arr.mod_unless(x > 0, push_back(x));
+// assert_eq(|_|"", [1, 2, -3], arr)
+// ```
 mod_unless: Bool -> (a -> a) -> a -> a;
 mod_unless = |b, f, a| (
     if !b { f(a) } else { a }

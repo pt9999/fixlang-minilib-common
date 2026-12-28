@@ -1,3 +1,8 @@
+## 0.17.0
+### Changed
+- fixproj.toml: Bumped `fix_version` to 1.7.2.
+
+
 ## 0.16.2
 ### Added
 - fixproj.toml: Added cleanup_commands.

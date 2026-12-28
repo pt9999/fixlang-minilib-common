@@ -3,6 +3,7 @@
 - fixproj.toml: Bumped `fix_version` to 1.7.2.
 ### Added
 - Added WebAssembly support. (`--target wasm32-unknown-emscripten`)
+- Minilib.Common.IOEx: Added `get_platform_type`. (Experimental)
 
 ## 0.16.2
 ### Added

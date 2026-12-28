@@ -3,6 +3,19 @@
 #include <string.h>
 #include <assert.h>
 
+int minilib_ioex_get_platform_type()
+{
+#if defined(__EMSCRIPTEN__)
+    return 2;
+#elif defined(__APPLE__)
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+// ---------------------------------------------------------------------
+
 //#define DEBUG_IOREF(X) printf X
 #define DEBUG_IOREF(X)
 

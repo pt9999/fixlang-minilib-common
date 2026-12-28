@@ -1,8 +1,17 @@
 module IOExTest;
 
-import Minilib.Common.IOEx::{fflush, getenv, set_unbuffered_mode};
+import Minilib.Common.IOEx::{fflush, get_platform_type, getenv, set_unbuffered_mode};
+import Minilib.Monad.IO::emprintln;
 import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_test, run_test_driver, TestCase};
-import Std::{IO, IO::{read_string, with_file, write_string}, Monad::pure};
+import Std::{IO, IO::{read_string, with_file, write_string}, Monad::pure, ToString::to_string};
+
+test_get_platform_type: TestCase;
+test_get_platform_type = (
+    make_test("test_get_platform_type") $ |_|
+    let platform_type = *get_platform_type;
+    emprintln("platform_type=" + platform_type.to_string);;
+    pure()
+);
 
 test_fflush: TestCase;
 test_fflush = (
@@ -52,6 +61,7 @@ TEST[main];
 main: IO ();
 main = (
     [
+        test_get_platform_type,
         test_fflush,
         test_getenv,
         test_set_unbuffered_mode,

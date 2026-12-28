@@ -1,7 +1,8 @@
 ## 0.17.0
 ### Changed
 - fixproj.toml: Bumped `fix_version` to 1.7.2.
-
+### Added
+- Added WebAssembly support. (`--target wasm32-unknown-emscripten`)
 
 ## 0.16.2
 ### Added

@@ -20,8 +20,14 @@ files = [
     "lib/text/string_ex.fix",
     "lib/trait/traversable.fix",
 ]
-objects = ["lib.o"]
-preliminary_commands = [["make", "-s", "lib.o", "CFLAGS=-Wall"]]
+
+[build.native]
+preliminary_commands = [["make", "-s", "lib.native.o", "CFLAGS=-Wall"]]
+objects = ["lib.native.o"]
+
+[build.wasm]
+preliminary_commands = [["make", "-s", "lib.wasm.o", "CFLAGS=-Wall"]]
+objects = ["lib.wasm.o"]
 
 [build.test]
 opt_level = "basic"
@@ -40,7 +46,7 @@ files = [
 ]
 
 [clean]
-cleanup_commands = [["rm", "-f", "lib.o"]]
+cleanup_commands = [["rm", "-f", "lib.o", "lib.native.o", "lib.wasm.o"]]
 
 [[dependencies]]
 name = "character"
@@ -51,4 +57,5 @@ git = { url = "https://github.com/tttmmmyyyy/fixlang-character.git" }
 [[dependencies]]
 name = "time"
 version = "2.0.1"
+# path = "../../../projects/fixlang-time"
 git = { url = "https://github.com/tttmmmyyyy/fixlang-time.git" }

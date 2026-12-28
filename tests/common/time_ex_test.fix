@@ -1,5 +1,6 @@
 module TimeExTest;
 
+import Minilib.Common.IOEx::{get_platform_type, PlatformType::is_emscripten};
 import Minilib.Common.TimeEx::{
     consumed_realtime_while_io, consumed_realtime_while_iofail, consumed_realtime_while_lazy, 
     measure_time, measure_time_io, notimeit, seconds_to_readable_string, sleep, timeit, timeit_io, 
@@ -7,10 +8,27 @@ import Minilib.Common.TimeEx::{
 };
 import Minilib.Testing.UnitTest::{assert_equal, assert_true, make_table_test, make_test, run_test_driver, TestCase};
 import Std::{
-    I64, IO, Add::add, IO::{eprintln, unsafe_perform, IOFail::{lift, to_result, try}}, 
+    F64, I64, IO, U32, Add::add, IO::{eprintln, unsafe_perform, IOFail, IOFail::{lift, to_result, try}}, 
     Iterator::{fold, range}, Monad::pure, Result::is_ok, ToF64::f64, ToString::to_string
 };
 import Time::get_now;
+
+assert_sleep_time: F64 -> F64 -> IOFail ();
+assert_sleep_time = |seconds_expected, seconds_actual| (
+    let seconds_expected = if (*get_platform_type).is_emscripten {
+        // In a Wasm environment, `usleep` may sleep for a shorter duration than specified.
+        // Furthermore, the resolution for time measurement is low.
+        seconds_expected * 0.99
+    } else {
+        seconds_expected
+    };
+    assert_true("time", seconds_actual >= seconds_expected)
+);
+
+assert_usleep_time: U32 -> F64 -> IOFail ();
+assert_usleep_time = |usec_expected, seconds_actual| (
+    assert_sleep_time(usec_expected.f64 * 1.0e-6, seconds_actual)
+);
 
 test_usleep: TestCase;
 test_usleep = (
@@ -20,7 +38,7 @@ test_usleep = (
     usleep(usec);;
     let end = *Time::get_now.lift;
     let time = end.f64 - start.f64;
-    assert_true("time", time >= usec.f64 * 1.0e-6)
+    assert_usleep_time(usec, time)
 );
 
 test_sleep: TestCase;
@@ -31,7 +49,7 @@ test_sleep = (
     sleep(sec);;
     let end = *Time::get_now.lift;
     let time = end.f64 - start.f64;
-    assert_true("time", time >= sec)
+    assert_sleep_time(sec, time)
 );
 
 test_timeit: TestCase;
@@ -106,34 +124,34 @@ test_measure_time_io = (
 test_consumed_realtime_while_lazy: TestCase;
 test_consumed_realtime_while_lazy = (
     make_test("test_consumed_realtime_while_lazy") $ |_|
-    let usec = 100_U32;
+    let usec = 100000_U32;
     let (res, time) = consumed_realtime_while_lazy(|_|
         usleep(usec).try(eprintln).unsafe_perform
     );
     assert_equal("res", (), res);;
-    assert_true("time", time >= usec.f64 * 1.0e-6)
+    assert_usleep_time(usec, time)
 );
 
 test_consumed_realtime_while_io: TestCase;
 test_consumed_realtime_while_io = (
     make_test("test_consumed_realtime_while_io") $ |_|
-    let usec = 100_U32;
+    let usec = 100000_U32;
     let (res, time) = *consumed_realtime_while_io(
         usleep(usec).to_result
     );
     assert_true("res", res.is_ok);;
-    assert_true("time", time >= usec.f64 * 1.0e-6)
+    assert_usleep_time(usec, time)
 );
 
 test_consumed_realtime_while_iofail: TestCase;
 test_consumed_realtime_while_iofail = (
     make_test("test_consumed_realtime_while_iofail") $ |_|
-    let usec = 100_U32;
+    let usec = 100000_U32;
     let (res, time) = *consumed_realtime_while_iofail(
         usleep(usec)
     );
     assert_equal("res", (), res);;
-    assert_true("time", time >= usec.f64 * 1.0e-6)
+    assert_usleep_time(usec, time)
 );
 
 test_trace_realtime_while_lazy: TestCase;

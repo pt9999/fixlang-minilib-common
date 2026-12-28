@@ -1,6 +1,7 @@
 ## 0.17.0
 ### Changed
 - fixproj.toml: Bumped `fix_version` to 1.7.2.
+- time_ex_test.fix: Workaround for Emscripten environment.
 ### Added
 - Added WebAssembly support. (`--target wasm32-unknown-emscripten`)
 - Minilib.Common.IOEx: Added `get_platform_type`. (Experimental)

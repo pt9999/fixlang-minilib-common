@@ -1,4 +1,4 @@
-proj_file_hash = "06ee2689086523fb9ff45fdafdbc80f9"
+proj_file_hash = "a7ae2e56ea1c16877b1b0dba66e918ab"
 
 [[dependencies]]
 name = "character"
@@ -11,9 +11,9 @@ rev = "fd75a6634ec0c919f2d1703112d25da9a3c2346e"
 
 [[dependencies]]
 name = "time"
-version = "2.0.1"
-path = ".fixlang/deps/time_2.0.1"
+version = "3.0.0"
+path = ".fixlang/deps/time_3.0.0"
 
 [dependencies.git]
 repo = "https://github.com/tttmmmyyyy/fixlang-time.git"
-rev = "4c41b0d9b0913c6434346cadc82c5257b80c726d"
+rev = "58732144d9ddbc16d12990530c9045263fc2bb60"

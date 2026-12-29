@@ -1,6 +1,6 @@
 # Minilib.Trait.Traversable
 
-Defined in minilib-common@0.16.2
+Defined in minilib-common@0.17.0
 
 ## Values
 

@@ -1,6 +1,6 @@
 # Minilib.Text.StringEx
 
-Defined in minilib-common@0.16.2
+Defined in minilib-common@0.17.0
 
 String utility functions.
 
